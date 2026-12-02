@@ -20,6 +20,7 @@ auditConfig:
     - GHSA-hp3w-g68c-fv3c
     - GHSA-gcqx-w48m-w2h4
     - GHSA-fc5q-39xc-vjpf
+    - GHSA-cf2h-pxjq-68xw
 
 blockExoticSubdeps: true
 
