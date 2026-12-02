@@ -20,71 +20,56 @@ auditConfig:
     - GHSA-hp3w-g68c-fv3c
     - GHSA-gcqx-w48m-w2h4
     - GHSA-fc5q-39xc-vjpf
-    - GHSA-cf2h-pxjq-68xw
 
 blockExoticSubdeps: true
 
 minimumReleaseAge: 10080
-minimumReleaseAgeExclude: [ minimatch@11.0.1, glob@14.0.2, '@isaacs/nonrecursive-glob-match@1.0.1', path-scurry@3.0.0, cross-spawn@7.1.0 ]
+minimumReleaseAgeExclude: [ cross-spawn@7.1.0 ]
 
 overrides:
   '@babel/core@<=7.29.0': '>=7.29.6'
   '@humanfs/node@<0.16.8': ^0.16.8
-  body-parser@<1.20.6: ^1.20.6
-  brace-expansion@^1: ^1.1.16
+  '@storybook/core@>=8.0.0 <8.6.19': ^8.6.19
+  body-parser@>=2.0.0 <2.4.0: ^2.4.0
   brace-expansion@>=3.0.0 <5.0.12: ^5.0.12
   browserslist@<=4.28.6: ^4.28.7
   colord@<2.9.4: ^2.9.4
+  compression@<1.8.2: ^1.8.2
+  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
   esbuild@>=0.17.0 <0.28.1: '>=0.28.1'
-  fast-uri@^3: ^3.1.6
-  flatted@<3.4.0: "^3.4.0"
+  fast-uri@^3: ^3.1.9
+  flatted@<3.4.0: ^3.4.0
   follow-redirects@<=1.15.11: '>=1.16.0'
-  handlebars@<=4.7.8: ^4.7.9
+  glob@>=9.0.0 <=14.0.5: ^14.0.6
+  handlebars@>=4.0.0 <=4.7.9: ^4.7.10
   http-proxy-middleware@>=0.16.0 <3.0.6: '>=3.0.6'
+  http-proxy-middleware@>=4.0.0-beta.0 <4.2.2: ^4.2.2
+  i18next@<26.3.4: ^26.3.4
   js-yaml@^3: ^3.15.2
   js-yaml@^4: ^4.3.2
-  launch-editor@<=2.14.0: '>=2.14.1'
+  launch-editor@<=2.14.1: ^2.14.2
   lodash@^4: ^4.18.0
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
   nanoid@<3.3.18: ^3.3.18
   path-to-regexp@<0.1.13: '^0.1.13'
   picomatch@<2.3.2: '^2.3.2'
   picomatch@>=4.0.0 <4.0.4: '^4.0.4'
-  postcss-selector-parser@>=6.1.0 <6.1.3: ^6.1.3
-  postcss-selector-parser@>=7.1.0 <7.1.3: ^7.1.3
+  postcss-selector-parser@<7.1.6: ^7.1.6
   postcss@<=8.5.17: ^8.5.18
-  qs@<=6.15.3: ^6.15.4
-  serialize-javascript@<7.0.5: '>=7.0.5'
-  shell-quote@<=1.8.4: ^1.9.0
+  proxy-addr@>=1.1.0 <2.0.8: ^2.0.8
+  qs@>=6.7.0 <=6.16.0: ^6.16.1
+  serialize-javascript@<7.1.3: ^7.1.3
+  shell-quote@<1.11.0: ^1.11.0
+  source-map-js@>=1.0.0 <1.2.2: ^1.2.2
+  storybook@>=8.0.0 <8.6.19: ^8.6.19
   svgo@>=3.0.0 <3.3.5: ^3.3.5
+  terser@>=5.0.0 <5.51.3: ^5.51.3
   uuid@<14.0.0: '>=14.0.0'
   webpack-dev-middleware@>=8.0.0 <8.3.0: ^8.3.0
   websocket-driver@<0.7.5: '>=0.7.5'
-  ws@>=8.0.0 <8.21.0: '>=8.21.0'
+  ws@>=8.0.0 <8.23.0: ^8.23.0
   yaml@^1: ^1.10.3
   yaml@^2: ^2.8.3
-  compression@<1.8.2: ^1.8.2
-  handlebars@>=3.0.0 <=4.7.9: ^4.7.10
-  handlebars@>=4.0.0 <=4.7.9: ^4.7.10
-  postcss-selector-parser@<7.1.6: ^7.1.6
-  proxy-addr@>=1.1.0 <2.0.8: ^2.0.8
-  shell-quote@>=1.8.4 <1.11.0: ^1.11.0
-  source-map-js@>=1.0.0 <1.2.2: ^1.2.2
-  '@storybook/core@>=8.0.0 <8.6.19': ^8.6.19
-  launch-editor@<=2.14.1: ^2.14.2
-  storybook@>=8.0.0 <8.6.19: ^8.6.19
-  body-parser@>=2.0.0 <2.4.0: ^2.4.0
-  fast-uri@>=3.0.0 <3.1.9: ^3.1.9
-  glob@>=9.0.0 <=14.0.1: ^14.0.2
-  minimatch@<11.0.1: ^11.0.1
-  qs@>=6.7.0 <=6.16.0: ^6.16.1
-  serialize-javascript@<7.1.3: ^7.1.3
   zod@<4.6.6: ^4.6.6
-  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
-  glob@>=13.0.5 <=14.0.5: ^14.0.6
-  http-proxy-middleware@>=4.0.0-beta.0 <4.2.2: ^4.2.2
-  i18next@<26.3.4: ^26.3.4
-  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
-  terser@>=5.0.0 <5.51.3: ^5.51.3
-  ws@>=8.0.0 <8.23.0: ^8.23.0
 
 verifyDepsBeforeRun: install
