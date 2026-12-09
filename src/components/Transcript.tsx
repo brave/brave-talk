@@ -10,9 +10,9 @@ import {
   formatRelativeDay,
   transcriptDurationSecs,
 } from "../recordings-utils";
-import Button from "@brave/leo/react/button";
-import Icon from "@brave/leo/react/icon";
-import Input from "@brave/leo/react/input";
+import Button from "@brave/nala/react/button";
+import Icon from "@brave/nala/react/icon";
+import Input from "@brave/nala/react/input";
 import { useTranslation } from "react-i18next";
 
 interface MeetingTranscriptProps {
