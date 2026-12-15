@@ -23,8 +23,8 @@ auditConfig:
 
 blockExoticSubdeps: true
 
-minimumReleaseAge: 10080
-minimumReleaseAgeExclude: [ cross-spawn@7.1.0, minimatch@11.0.10 ]
+minimumReleaseAge: 2880
+minimumReleaseAgeExclude: [ ]
 
 overrides:
   '@babel/core@<=7.29.0': '>=7.29.6'
@@ -36,6 +36,7 @@ overrides:
   colord@<2.9.4: ^2.9.4
   compression@<1.8.2: ^1.8.2
   cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
   esbuild@>=0.17.0 <0.28.1: '>=0.28.1'
   fast-uri@^3: ^3.1.9
   flatted@<3.4.0: ^3.4.0
