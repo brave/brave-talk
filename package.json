@@ -59,7 +59,7 @@
     "@brave/leo": "github:brave/leo#b0d5f184aee1862a37c3bd4dfe854fae5c784daa",
     "@emotion/react": "11.14.0",
     "@types/dom-screen-wake-lock": "1.0.3",
-    "i18next": "23.16.8",
+    "i18next": "27.2.13",
     "jest-environment-jsdom": "30.5.2",
     "react": "18.3.1",
     "react-dom": "18.3.1",
