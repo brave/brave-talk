@@ -225,7 +225,7 @@ importers:
     dependencies:
       '@brave/nala':
         specifier: 7.0.0
-        version: 7.0.0(react@18.3.1)(svelte@5.61.1(@typescript-eslint/types@8.76.0))(typescript@5.9.3)
+        version: 7.0.0(react@18.3.1)(svelte@5.62.0(@typescript-eslint/types@8.76.0))(typescript@5.9.3)
       '@emotion/react':
         specifier: 11.14.0
         version: 11.14.0(@types/react@18.3.33)(react@18.3.1)(supports-color@8.1.1)
@@ -309,8 +309,8 @@ importers:
         specifier: 3.3.4
         version: 3.3.4(webpack@5.114.1)
       svelte:
-        specifier: 5.61.1
-        version: 5.61.1(@typescript-eslint/types@8.76.0)
+        specifier: 5.62.0
+        version: 5.62.0(@typescript-eslint/types@8.76.0)
       svgo-loader:
         specifier: 4.0.0
         version: 4.0.0
@@ -1719,10 +1719,6 @@ packages:
 
   clone-deep@4.0.1:
     resolution: {integrity: sha512-neHB9xuzh/wk0dIHweyAXv2aPGZIVk3pLMe+/RNzINf17fe0OG96QroktYAUm7SM1PBnzTabaLboqqxDyMU+SQ==}
-    engines: {node: '>=6'}
-
-  clsx@2.1.1:
-    resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
 
   co@4.6.0:
@@ -4052,8 +4048,8 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  svelte@5.61.1:
-    resolution: {integrity: sha512-2YU/U7NOZETqZwyug2CM/tGF361yMEq6XwRvs1pArKGUixpLTbPKUN8oFuDi26Vtzj0QDuullT3NEAuRW4j0FQ==}
+  svelte@5.62.0:
+    resolution: {integrity: sha512-L1nb+G4M1A5+1K6SPoCyTlW7wXLnt8TtwZQ9s2bUFetWw1ydMzMFpjeQNuGPetUfkV54c4z9IBw1Yf/2ZrvIzA==}
     engines: {node: '>=18'}
 
   svgo-loader@4.0.0:
@@ -4687,10 +4683,10 @@ snapshots:
 
   '@brave-intl/skus-sdk@0.1.3': {}
 
-  '@brave/nala@7.0.0(react@18.3.1)(svelte@5.61.1(@typescript-eslint/types@8.76.0))(typescript@5.9.3)':
+  '@brave/nala@7.0.0(react@18.3.1)(svelte@5.62.0(@typescript-eslint/types@8.76.0))(typescript@5.9.3)':
     optionalDependencies:
       react: 18.3.1
-      svelte: 5.61.1(@typescript-eslint/types@8.76.0)
+      svelte: 5.62.0(@typescript-eslint/types@8.76.0)
       typescript: 5.9.3
 
   '@csstools/color-helpers@5.1.0': {}
@@ -6063,8 +6059,6 @@ snapshots:
       is-plain-object: 2.0.4
       kind-of: 6.0.3
       shallow-clone: 3.0.1
-
-  clsx@2.1.1: {}
 
   co@4.6.0: {}
 
@@ -8703,7 +8697,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  svelte@5.61.1(@typescript-eslint/types@8.76.0):
+  svelte@5.62.0(@typescript-eslint/types@8.76.0):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -8712,7 +8706,6 @@ snapshots:
       acorn: 8.19.0
       aria-query: 5.3.1
       axobject-query: 4.1.0
-      clsx: 2.1.1
       devalue: 6.0.4
       esm-env: 1.2.2
       esrap: 2.4.2(@typescript-eslint/types@8.76.0)
