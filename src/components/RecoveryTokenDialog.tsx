@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { css } from "@emotion/react";
-import Alert from "@brave/leo/react/alert";
-import Button from "@brave/leo/react/button";
-import Dialog from "@brave/leo/react/dialog";
-import Icon from "@brave/leo/react/icon";
-import Textarea from "@brave/leo/react/textarea";
+import Alert from "@brave/nala/react/alert";
+import Button from "@brave/nala/react/button";
+import Dialog from "@brave/nala/react/dialog";
+import Icon from "@brave/nala/react/icon";
+import Textarea from "@brave/nala/react/textarea";
 import {
   createRecoveryToken,
   loadRecoveryToken,
