@@ -33,6 +33,7 @@ overrides:
   lodash@^4: ^4.18.0
   minimatch@>=7.4.0 <=11.0.9: ^11.0.10
   nanoid@<3.3.18: ^3.3.18
+  parse5@>=7.0.0 <8.1.1: ^8.1.1
   picomatch@<2.3.2: '^2.3.2'
   picomatch@>=4.0.0 <4.0.4: '^4.0.4'
   postcss-selector-parser@<7.1.6: ^7.1.6
