@@ -32,6 +32,30 @@ runs:
       run: |
         # fail the build if any generated javascript contains 'eval' to help mitigate the need for script-src unsafe-eval CSP
         if find html -name "*.js" | xargs grep -El "\beval\("; then echo '"eval" found'; exit 99; else echo '"eval" not found'; fi
+    - name: smoke test
+      shell: bash
+      # tsc, eslint and jest all pass on a bundle that throws on load, and the
+      # eval check above only greps the text. Load the built page in a browser
+      # so a miscompiled dependency cannot reach production as a blank screen.
+      run: pnpm test:smoke
+    - name: Upload home page screenshot
+      # Also on failure: the blank screenshot is the evidence worth having.
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: home-screenshot-${{ inputs.environment }}
+        path: smoke-screenshots
+        if-no-files-found: warn
+    - name: Link the screenshot in the run summary
+      if: always()
+      shell: bash
+      run: |
+        {
+          echo "## Home page"
+          echo
+          echo "A screenshot of the built home page is attached to this run as" \
+               "the \`home-screenshot-${{ inputs.environment }}\` artifact."
+        } >> "$GITHUB_STEP_SUMMARY"
     - name: Upload built outputs
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:

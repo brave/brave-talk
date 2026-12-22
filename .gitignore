@@ -3,4 +3,5 @@ get_params.js
 .vscode
 html/
 node_modules
+smoke-screenshots/
 tsbuild
