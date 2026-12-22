@@ -54,7 +54,6 @@
   "recovery_token_error_too_many_rooms_restore": "復元するルームが多すぎます。",
   "recovery_token_dialog_signin_button": "Braveアカウントにサインイン",
   "recovery_token_dialog_load_free_button": "無料ルームとして読み込む",
-
   "Bad gateway": "バッド・ゲートウェイ",
   "Checking moderator status...": "モデレーターの状態を確認しています...",
   "Checking subscription status...": "サブスクリプションの状態を確認しています...",
