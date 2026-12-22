@@ -61,6 +61,7 @@
   "recovery_token_error_too_many_rooms_restore": "You have too many rooms to restore.",
   "recovery_token_dialog_signin_button": "Sign in to Brave account",
   "recovery_token_dialog_load_free_button": "Load as free rooms",
+
   "Bad gateway": "Bad gateway",
   "Checking moderator status...": "Checking moderator status...",
   "Checking subscription status...": "Checking subscription status...",
