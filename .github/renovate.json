@@ -19,6 +19,20 @@
     {
       "matchDepTypes": ["pnpm.overrides", "pnpm-workspace.overrides"],
       "enabled": false
+    },
+    {
+      "description": [
+        "webpack 5.114.x emits code that does not survive minification: the",
+        "built app renders a blank screen and throws",
+        "https://svelte.dev/e/state_unsafe_mutation from @brave/nala's React",
+        "to web-component bridge. Reproduced on 5.114.0, 5.114.1 and 5.114.2;",
+        "5.113.0 is the last good version. Unminified 5.114.1 builds are fine,",
+        "and the minimizer-webpack-plugin version makes no difference, so the",
+        "regression is in webpack's own codegen. Revisit when 5.114.3+ ships.",
+        "See #1854."
+      ],
+      "matchPackageNames": ["webpack"],
+      "allowedVersions": "<5.114.0"
     }
   ]
 }
