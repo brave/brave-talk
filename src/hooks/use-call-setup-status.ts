@@ -7,7 +7,6 @@ import {
   generateRoomName,
   reportAction,
   reportMethod,
-  wait,
 } from "../lib";
 import { fetchJWT } from "../rooms";
 import { subscriptionCheckWithTimeout } from "./use-subscribed-status";
@@ -111,46 +110,66 @@ export function useCallSetupStatus(
   const isCallReady = !!(roomName && jwt);
 
   useEffect(() => {
-    (async function tryFetchJwt(
-      roomName,
-      hasInitialRoom,
-      waitForSubscriptionBeforeCreating,
+    // the effect owns the retry chain: `cancelled` stops it when the
+    // component unmounts or the room name changes
+    let cancelled = false;
+    let retryTimeout: ReturnType<typeof setTimeout> | undefined;
+
+    async function tryFetchJwt(
+      roomName: string,
+      waitForSubscriptionBeforeCreating: boolean,
     ) {
-      if (roomName) {
-        try {
-          // keep the url in sync with the any room name configured
-          window.history.replaceState(null, "", `/${roomName}`);
-          setIsEstablishingCall(true);
+      try {
+        // keep the url in sync with the any room name configured
+        window.history.replaceState(null, "", `/${roomName}`);
+        setIsEstablishingCall(true);
 
-          // if we don't have a jwt fetch one
-          const result = await fetchOrCreateJWT(
-            roomName,
-            false,
-            waitForSubscriptionBeforeCreating,
-            setNotice,
+        // if we don't have a jwt fetch one
+        const result = await fetchOrCreateJWT(
+          roomName,
+          false,
+          waitForSubscriptionBeforeCreating,
+          setNotice,
+        );
+
+        if (cancelled) {
+          return;
+        }
+
+        if (result.jwt) {
+          setJwt(result.jwt);
+        }
+
+        // the error message has already been displayed by fetchOrCreateJWT,
+        // but we need to allow the user to recover by enabling all functionality
+        setHasInitialRoom(false);
+
+        if (result.retryLater) {
+          retryTimeout = setTimeout(
+            () => void tryFetchJwt(roomName, waitForSubscriptionBeforeCreating),
+            5_000,
           );
-
-          if (result.jwt) {
-            setJwt(result.jwt);
-          }
-
-          // the error message has already been displayed by fetchOrCreateJWT,
-          // but we need to allow the user to recover by enabling all functionality
-          setHasInitialRoom(false);
-
-          if (result.retryLater) {
-            wait(5_000).then(() =>
-              tryFetchJwt(roomName, false, waitForSubscriptionBeforeCreating),
-            );
-          }
-        } catch (e: any) {
-          console.error(e);
-        } finally {
+        }
+      } catch (e: any) {
+        console.error(e);
+      } finally {
+        if (!cancelled) {
           setIsEstablishingCall(false);
         }
       }
-    })(roomName, hasInitialRoom, waitForSubscriptionBeforeCreating);
-  }, [roomName, hasInitialRoom, waitForSubscriptionBeforeCreating]);
+    }
+
+    if (roomName) {
+      void tryFetchJwt(roomName, waitForSubscriptionBeforeCreating);
+    }
+
+    return () => {
+      cancelled = true;
+      if (retryTimeout) {
+        clearTimeout(retryTimeout);
+      }
+    };
+  }, [roomName, waitForSubscriptionBeforeCreating]);
 
   const doStartCall = () => {
     setRoomName(generateRoomName());
