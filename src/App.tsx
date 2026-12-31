@@ -6,6 +6,7 @@ import { WelcomeScreen } from "./components/WelcomeScreen";
 import { useBrowserProperties } from "./hooks/use-browser-properties";
 import { useCallSetupStatus } from "./hooks/use-call-setup-status";
 import { useParams } from "./hooks/use-params";
+import { ensureJitsiApiLoaded } from "./jitsi/init";
 import { reportAction } from "./lib";
 
 import "./i18n/i18next";
@@ -42,6 +43,20 @@ export const App = () => {
 
   const browserProps = useBrowserProperties();
 
+  const [isServiceUnavailable, setIsServiceUnavailable] = React.useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    ensureJitsiApiLoaded().catch((error) => {
+      console.error(error);
+      if (!cancelled) {
+        setIsServiceUnavailable(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const [welcomeGraceElapsed, setWelcomeGraceElapsed] = React.useState(false);
   useEffect(() => {
     if (!hasInitialRoom) {
@@ -55,7 +70,8 @@ export const App = () => {
   // showing the welcome screen with the progress indication to avoid flashing it
   // while the jwt is fetched.
   const showWelcomeScreen =
-    !isCallReady && (!hasInitialRoom || welcomeGraceElapsed);
+    isServiceUnavailable ||
+    (!isCallReady && (!hasInitialRoom || welcomeGraceElapsed));
   console.log("showWelcomeScreen", {
     showWelcomeScreen,
     isCallReady,
@@ -95,7 +111,7 @@ export const App = () => {
     <React.Fragment>
       <GlobalStyles />
       <div css={styles.container}>
-        {!routeTranscriptId && isCallReady && (
+        {!routeTranscriptId && !isServiceUnavailable && isCallReady && (
           <InCall
             roomName={roomName ?? ""}
             jwt={jwt ?? ""}
@@ -117,6 +133,7 @@ export const App = () => {
             setJitsiContext={setJitsiContext}
             onRouterStatePushed={onRouterStatePushed}
             displayTranscriptId={routeTranscriptId}
+            isServiceUnavailable={isServiceUnavailable}
           />
         )}
       </div>

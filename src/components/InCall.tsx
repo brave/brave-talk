@@ -116,9 +116,11 @@ export const InCall = ({
         buttonHandler(transcriptManager.current),
       ];
 
-      renderConferencePage(jitsiEventHandlers, options, context).then(
-        setJitsiMeet,
-      );
+      renderConferencePage(jitsiEventHandlers, options, context)
+        .then(setJitsiMeet)
+        .catch((error) => {
+          console.error(error);
+        });
     }
   }, [divRef, jitsiMeet, roomName, jwt, isMobile, isCallReady, context]);
 

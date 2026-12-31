@@ -32,6 +32,10 @@ export const miniLoadExternalApi = (
     document.head.appendChild(script as Node);
   });
 
+  // Prevent an unhandled promise rejection if the script fails before any
+  // caller awaits ensureJitsiApiLoaded(); ensureJitsiApiLoaded() still rejects.
+  loadingPromise.catch(() => {});
+
   return loadingPromise;
 };
 
