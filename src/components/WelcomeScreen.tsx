@@ -27,6 +27,7 @@ interface Props {
   setJitsiContext: (context: JitsiContext) => void;
   onRouterStatePushed: () => void;
   displayTranscriptId: string | undefined;
+  isServiceUnavailable?: boolean;
 }
 
 export const WelcomeScreen = ({
@@ -37,6 +38,7 @@ export const WelcomeScreen = ({
   browser,
   onRouterStatePushed,
   displayTranscriptId,
+  isServiceUnavailable = false,
 }: Props) => {
   const subscribed = useSubscribedStatus();
   const { t } = useTranslation();
@@ -60,6 +62,15 @@ export const WelcomeScreen = ({
           subhead={t(
             "Your iOS device appears to have Lockdown Mode enabled, which prevents Brave Talk from working.",
           )}
+        />
+      );
+    }
+
+    if (isServiceUnavailable) {
+      return (
+        <SectionWithLogo
+          heading={t("talk_title")}
+          subhead={t("Service unavailable")}
         />
       );
     }
